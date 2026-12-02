@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { fetchHotelById } from '../features/hotels/hotelAPI';
+import { Helmet } from 'react-helmet-async';
 
 function HotelDetailPage() {
     const { id } = useParams();
@@ -35,6 +36,13 @@ function HotelDetailPage() {
 
     return (
         <main>
+            <Helmet>
+                <title>{hotel.title} | HotelsHere</title>
+                <meta
+            name="description"
+            content={hotel.description}
+                />
+            </Helmet>
             <button onClick={() => navigate('/')}>Back to Hotels</button>
 
             <h1>{hotel.title}</h1>

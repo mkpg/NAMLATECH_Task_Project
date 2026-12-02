@@ -12,6 +12,7 @@ import Pagination from "../components/Pagination";
 import HotelForm from "../components/HotelForm";
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 
 function HotelListingPage() {
     const dispatch = useDispatch();
@@ -82,6 +83,13 @@ function HotelListingPage() {
 
     return (
         <main>
+            <Helmet>
+            <title>HotelsHere | Hotel Listings</title>
+            <meta
+                name="description"
+                content="Explore hotel listings, compare prices and discover your next stay."
+            />
+        </Helmet>
             <HotelForm
                 selectedHotel={selectedHotel}
                 onFinish={finishEdit}
