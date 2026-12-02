@@ -162,7 +162,7 @@ app.get('/api/hotels',async(request,response)=>{
     if (needed_lmt > 100) {
         return response.status(400).json({ error: 'Limit cannot exceed 100' });
     }
-    const limit = Number.isInteger(needed_lmt) && (needed_lmt > 0 ) ? needed_lmt : 10;
+    const limit = Number.isInteger(needed_lmt) && (needed_lmt > 0 ) ? needed_lmt : 8;
 
     if(title){
         values.push(`%${title}%`);

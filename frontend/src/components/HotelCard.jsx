@@ -8,7 +8,7 @@ function HotelCard({ hotel, onEdit, onDelete, onView }) {
 
             <div>
                 <h3>{hotel.title}</h3>
-                <p>{hotel.description}</p>
+               <p>{hotel.description.length > 100? hotel.description.slice(0, 100) + "...": hotel.description}</p>
                 <h3>${hotel.price}</h3>
 
                 <button onClick={() => onEdit(hotel.id)}>

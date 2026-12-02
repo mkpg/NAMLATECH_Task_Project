@@ -35,7 +35,7 @@ function HotelDetailPage() {
     const imageUrl = `http://localhost:5000/${hotel.image.replace(/\\/g, '/')}`;
 
     return (
-        <main>
+        <main className="hotel-detail">
             <Helmet>
                 <title>{hotel.title} | HotelsHere</title>
                 <meta
@@ -55,8 +55,7 @@ function HotelDetailPage() {
 
             <p>{hotel.description}</p>
             <h3>Price: ${hotel.price}</h3>
-            <p>Latitude: {hotel.latitude}</p>
-            <p>Longitude: {hotel.longitude}</p>
+           
 
             <h2>Hotel Location</h2>
 

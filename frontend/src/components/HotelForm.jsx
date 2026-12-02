@@ -4,12 +4,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import {
     addHotel,
     updateHotel,
-    getHotels
+    getHotels,
+    setPage,
+    setLimit
 } from '../features/hotels/hotelSlice';
 
 function Add({ selectedHotel, onFinish }) {
     const dispatch = useDispatch();
-
+    const [preview,setPreview] = useState(null);
     const { searchTerm, minPrice, maxPrice } = useSelector(
         (state) => state.hotels
     );
@@ -24,6 +26,7 @@ function Add({ selectedHotel, onFinish }) {
     });
 
     useEffect(() => {
+        setPreview(null);
         if (selectedHotel) {
             setFormData({
                 title: selectedHotel.title,
@@ -57,7 +60,8 @@ function Add({ selectedHotel, onFinish }) {
             } else {
                 await dispatch(addHotel(formData)).unwrap();
             }
-
+            dispatch(setPage(1));
+            dispatch(setLimit(8));
             await dispatch(getHotels({
                 searchTerm,
                 minval: minPrice,
@@ -124,20 +128,19 @@ function Add({ selectedHotel, onFinish }) {
                 type='file'
                 id='image'
                 accept='image/*'
-                onChange={(e) => setFormData({
-                    ...formData,
-                    image: e.target.files[0] || null
-                })}
+                onChange={(e) => {
+                    const file = e.target.files[0];
+                    setFormData({ ...formData, image: file });
+                    if (file) {setPreview(URL.createObjectURL(file));}
+                }}
                 required={!selectedHotel}
             />
+            {preview && (<img className="image-preview" src={preview} alt="Hotel preview" />)}
 
-            <button type='submit'>
-                {selectedHotel ? 'Update Hotel' : 'Submit'}
-            </button>
-
-            <button type='button' onClick={onFinish}>
-                Cancel
-            </button>
+            <div className="form-actions">
+                <button type="submit">Submit</button>
+                <button type="button" onClick={onFinish}>Cancel</button>
+            </div>
         </form>
     );
 }

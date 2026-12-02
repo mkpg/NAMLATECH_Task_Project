@@ -84,72 +84,95 @@ function HotelListingPage() {
     return (
         <main>
             <Helmet>
-            <title>HotelsHere | Hotel Listings</title>
-            <meta
-                name="description"
-                content="Explore hotel listings, compare prices and discover your next stay."
-            />
-        </Helmet>
-            <HotelForm
-                selectedHotel={selectedHotel}
-                onFinish={finishEdit}
-            />
+                <title>HotelsHere | Hotel Listings</title>
+                <meta
+                    name="description"
+                    content="Explore hotel listings, compare prices and discover your next stay."
+                />
+            </Helmet>
 
-            <input
-                type="range"
-                min={0}
-                max={10000}
-                value={minPrice}
-                onChange={(e) => dispatch(setMinPrice(Number(e.target.value)))}
-            />
-            <p>Min Price: {minPrice}</p>
+            <div className="add-hotel-section">
+                <HotelForm
+                    selectedHotel={selectedHotel}
+                    onFinish={finishEdit}
+                />
+            </div>
 
-            <input
-                type="range"
-                min={0}
-                max={10000}
-                value={maxPrice}
-                onChange={(e) => dispatch(setMaxPrice(Number(e.target.value)))}
-            />
-            <p>Max Price: {maxPrice}</p>
+            <div className="listing-layout">
 
-            <button onClick={() => {
-                dispatch(setPage(1));
-                dispatch(getHotels({
-                    searchTerm,
-                    minval: minPrice,
-                    maxval: maxPrice,
-                    page: 1,
-                    limit
-                }));
-            }}>
-                Apply Filters
-            </button>
+                <aside className="filter-sidebar">
+                    <h2>Price Range</h2>
 
-            <h1>Hotel Listings</h1>
+                    <div className="price-filters">
 
-            {loading && <p>Loading...</p>}
-            {error && <p>Error: {error}</p>}
+                        <div className="price-filter">
+                            <label>Minimum Price: {minPrice}</label>
 
-            {!loading && !error && (
-                <div className="hotel-list">
-                    {hotels.map((hotel) => (
-                        <HotelCard
-                            key={hotel.id}
-                            hotel={hotel}
-                            onEdit={onEdit}
-                            onDelete={onDelete}
-                            onView={onView}
-                        />
-                    ))}
-                </div>
-            )}
+                            <input
+                                type="range"
+                                min={0}
+                                max={10000}
+                                value={minPrice}
+                                onChange={(e) => dispatch(setMinPrice(Number(e.target.value)))}
+                            />
+                        </div>
 
-            <Pagination
-                page={page}
-                limit={limit}
-                count={selectedState.count}
-            />
+                        <div className="price-filter">
+                            <label>Maximum Price: {maxPrice}</label>
+
+                            <input
+                                type="range"
+                                min={0}
+                                max={10000}
+                                value={maxPrice}
+                                onChange={(e) => dispatch(setMaxPrice(Number(e.target.value)))}
+                            />
+                        </div>
+
+                        <button onClick={() => {
+                            dispatch(setPage(1));
+                            dispatch(getHotels({
+                                searchTerm,
+                                minval: minPrice,
+                                maxval: maxPrice,
+                                page: 1,
+                                limit
+                            }));
+                        }}>
+                            Apply Filters
+                        </button>
+
+                    </div>
+                </aside>
+
+                <section className="listing-content">
+                    <h1>Hotel Listings</h1>
+
+                    {loading && <p>Loading...</p>}
+                    {error && <p>Error: {error}</p>}
+
+                    {!loading && !error && (
+                        <div className="hotel-list">
+                            {hotels.map((hotel) => (
+                                <HotelCard
+                                    key={hotel.id}
+                                    hotel={hotel}
+                                    onEdit={onEdit}
+                                    onDelete={onDelete}
+                                    onView={onView}
+                                />
+                            ))}
+                        </div>
+                    )}
+
+                    <Pagination
+                        page={page}
+                        limit={limit}
+                        count={selectedState.count}
+                    />
+                </section>
+
+            </div>
         </main>
     );
 }

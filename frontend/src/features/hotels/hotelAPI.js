@@ -13,12 +13,9 @@ export async function fetchHotels(search = '',minval=0,maxval=10000, page=1,limi
         url.searchParams.set('maxPrice', maxval);
     }
 
-    if (page !== 1) {
         url.searchParams.set('page', page);
-    }
-    if (limit !== 8) {
         url.searchParams.set('limit', limit);
-    }
+    
 
     const res = await fetch(url);
     

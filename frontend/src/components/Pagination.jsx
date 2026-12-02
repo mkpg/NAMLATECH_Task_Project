@@ -35,9 +35,9 @@ function Pagination() {
                 Dispatch(setPage(1));
             }}>
 
-                <option value="5" style={{fontSize: '50px'}}>5</option>
-                <option value="10" style={{fontSize: '50px'}}>10</option>
-                <option value="20" style={{fontSize: '50px'}}>20</option>
+                <option value="5" >5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
             </select>
         </div>
     </div>

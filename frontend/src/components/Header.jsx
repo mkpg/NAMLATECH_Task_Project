@@ -1,6 +1,7 @@
 import { useDispatch,useSelector } from 'react-redux';
 import {setSearchTerm} from '../features/hotels/hotelSlice';
 import { getHotels,setLimit,setPage } from '../features/hotels/hotelSlice';
+import { Link } from 'react-router-dom';
 function Header() {
 
     const minPrice = useSelector((state)=>state.hotels.minPrice);
@@ -19,11 +20,10 @@ function Header() {
             <h2>HotelsHere</h2>
 
             <nav>
-                <a href="#">Home </a>
-                <a href="#">About </a>
-                <a href="#">Contact</a>
+                <Link to="/">Home</Link>
+                <Link to="/about">About</Link>
+                <Link to="/contact">Contact</Link>
                 <form onSubmit={handleSearch}>
-                <label>Search: </label>
                 <input type="text" id="search" placeholder="Search..." value={searchTerm} onChange={(e)=>dispatch(setSearchTerm(e.target.value))}/>
                 <button type="submit">Search</button>
                 </form>
