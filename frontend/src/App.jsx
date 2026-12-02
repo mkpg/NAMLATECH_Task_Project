@@ -1,20 +1,20 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
+import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import HotelListingPage from './pages/HotelListingPage';
-
+import HotelDetailPage from './pages/HotelDetailPage';
 
 function App() {
-  return (
-    <>
-      <Header />
-      <HotelListingPage />
-    </>
-  );
+    return (
+        <>
+            <Header />
+
+            <Routes>
+                <Route path="/" element={<HotelListingPage />} />
+                <Route path="/hotels/:id" element={<HotelDetailPage />} />
+            </Routes>
+        </>
+    );
 }
 
-export default App
+export default App;

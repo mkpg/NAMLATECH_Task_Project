@@ -128,6 +128,25 @@ app.post('/api/hotels',upload.single('image'),async(request,response)=>{
 })
 
 
+app.get('/api/hotels/:id', async (request, response) => {
+    const id = Number(request.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        return response.status(400).json({ error: 'Invalid hotel ID' });
+    }
+
+    const result = await pool.query(
+        'SELECT * FROM hotels WHERE id = $1',
+        [id]
+    );
+
+    if (result.rowCount === 0) {
+        return response.status(404).json({ error: 'Hotel not found' });
+    }
+
+    response.json(result.rows[0]);
+});
+
 app.get('/api/hotels',async(request,response)=>{
     const title = request.query.title;
     const maxPrice = request.query.maxPrice;
