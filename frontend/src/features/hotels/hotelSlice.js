@@ -90,7 +90,7 @@ const hotelSlice = createSlice({
             .addCase(getHotels.fulfilled, (state, action) => {
                 state.loading = false;
                 state.hotels = action.payload.hotels;
-                state.count = action.payload.count;
+                state.count = Number(action.payload.count);
             })
             .addCase(getHotels.rejected, (state, action) => {
                 state.loading = false;
