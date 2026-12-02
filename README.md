@@ -1,0 +1,185 @@
+# Hotel Management System
+
+A full-stack hotel management application built using React.js, Redux Toolkit, Node.js, Express.js, and PostgreSQL.
+
+The application allows users to manage hotel listings, search hotels, filter by price, and navigate through paginated results.
+
+## Tech Stack
+
+### Frontend
+- React.js
+- Redux Toolkit
+- React Router
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+
+### Backend
+- Node.js
+- Express.js
+- PostgreSQL
+- Multer (image uploads)
+- Native SQL queries
+
+## Project Structure
+
+```text
+hotel-management/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── features/
+│   │   └── pages/
+│   ├── package.json
+│   └── .gitignore
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── routes/
+│   │   └── middleware/
+│   ├── uploads/
+│   ├── package.json
+│   └── .gitignore
+│
+├── README.md
+└── .gitignore
+```
+
+## Features
+
+### Implemented
+- Hotel listing and display.
+- Hotel image uploads and local image storage.
+- Create, update, and delete hotel API endpoints.
+- Search hotels by title.
+- Filter hotels by minimum and maximum price.
+- Server-side pagination.
+- Total matching hotel count.
+- Redux Toolkit for centralized state management.
+
+### In Development
+- Dynamic pagination controls.
+- Hotel creation and editing forms.
+- Hotel deletion interface.
+- Individual hotel detail page.
+- Map integration.
+- Responsive UI and SEO improvements.
+
+## Backend API Endpoints
+
+Base URL: `http://localhost:5000/api/hotels`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/hotels` | Retrieve hotels |
+| POST | `/api/hotels` | Create a hotel |
+| PUT | `/api/hotels/:id` | Update a hotel |
+| DELETE | `/api/hotels/:id` | Delete a hotel |
+
+### GET Query Parameters
+
+| Parameter | Description |
+|---|---|
+| `title` | Search hotels by title |
+| `minPrice` | Minimum price filter |
+| `maxPrice` | Maximum price filter |
+| `page` | Requested page number |
+| `limit` | Number of hotels per page |
+
+Example:
+
+```http
+GET /api/hotels?title=Grand&minPrice=500&maxPrice=5000&page=1&limit=8
+```
+
+Example response:
+
+```json
+{
+  "hotels": [],
+  "count": 25
+}
+```
+
+`count` represents the total number of matching hotels before pagination.
+
+## Database
+
+The project uses PostgreSQL to store hotel information.
+
+Hotel records contain:
+
+- ID
+- Image path
+- Title
+- Description
+- Latitude
+- Longitude
+- Price
+
+SQL queries are written directly using the PostgreSQL `pg` package without an ORM.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd hotel-management
+```
+
+### 2. Set up the backend
+
+```bash
+cd backend
+npm install
+```
+
+Configure your backend environment variables in `.env` according to your database configuration.
+
+Start the backend using your configured development script.
+
+### 3. Set up the frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a frontend `.env` file:
+
+```env
+VITE_API_URL=http://localhost:5000/api/hotels
+```
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Frontend: `http://localhost:5173/`
+
+Backend: `http://localhost:5000/`
+
+## Environment Variables
+
+Do not commit environment files containing credentials or secrets.
+
+Provide example environment files such as `.env.example` for configuration guidance.
+
+## Development Status
+
+This project is actively under development. Features and functionality are being implemented incrementally.
+
+---
+
+**Built with React, Redux Toolkit, Node.js, Express, and PostgreSQL.**
