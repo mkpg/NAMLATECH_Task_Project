@@ -1,8 +1,8 @@
 # Hotel Management System
 
-A full-stack hotel management application built using React.js, Redux Toolkit, Node.js, Express.js, and PostgreSQL.
+A full-stack Hotel Management System built using **React.js, Redux Toolkit, Node.js, Express.js, and PostgreSQL**.
 
-The application allows users to manage hotel listings, search hotels, filter by price, and navigate through paginated results.
+The application allows users to create, view, update, and delete hotel listings, upload hotel images, search by title, filter by price range, and navigate through paginated results.
 
 ## Tech Stack
 
@@ -10,6 +10,7 @@ The application allows users to manage hotel listings, search hotels, filter by 
 - React.js
 - Redux Toolkit
 - React Router
+- React Helmet Async
 - JavaScript
 - HTML5
 - CSS3
@@ -20,7 +21,44 @@ The application allows users to manage hotel listings, search hotels, filter by 
 - Express.js
 - PostgreSQL
 - Multer (image uploads)
+- pg (PostgreSQL client)
 - Native SQL queries
+
+## Features
+
+### Hotel Management
+- Create new hotel listings.
+- Edit existing hotel details.
+- Delete hotel listings with a success notification.
+- Upload hotel images with preview functionality.
+- Store uploaded images on the Node.js server.
+- Validate hotel form inputs.
+
+### Hotel Listing
+- Display hotels using reusable card components.
+- Search hotels by title.
+- Filter hotels by minimum and maximum price.
+- Server-side pagination.
+- Select the number of hotels displayed per page.
+- Display short description snippets on hotel cards.
+
+### Hotel Details
+- View complete hotel information.
+- Display hotel images and full descriptions.
+- Show hotel location on a map using supplied latitude and longitude.
+
+### Application Features
+- Single Page Application (SPA).
+- Reusable Add/Edit form component.
+- Reusable hotel card and pagination components.
+- Responsive interface for mobile and desktop.
+- Dynamic SEO metadata using React Helmet.
+- Image alt attributes for accessibility and SEO.
+
+### Additional Pages
+- Home
+- About
+- Contact
 
 ## Project Structure
 
@@ -48,28 +86,9 @@ hotel-management/
 │   └── .gitignore
 │
 ├── README.md
+├── TESTING.md
 └── .gitignore
 ```
-
-## Features
-
-### Implemented
-- Hotel listing and display.
-- Hotel image uploads and local image storage.
-- Create, update, and delete hotel API endpoints.
-- Search hotels by title.
-- Filter hotels by minimum and maximum price.
-- Server-side pagination.
-- Total matching hotel count.
-- Redux Toolkit for centralized state management.
-
-### In Development
-- Dynamic pagination controls.
-- Hotel creation and editing forms.
-- Hotel deletion interface.
-- Individual hotel detail page.
-- Map integration.
-- Responsive UI and SEO improvements.
 
 ## Backend API Endpoints
 
@@ -77,7 +96,8 @@ Base URL: `http://localhost:5000/api/hotels`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/hotels` | Retrieve hotels |
+| GET | `/api/hotels` | Retrieve hotels with filters and pagination |
+| GET | `/api/hotels/:id` | Retrieve an individual hotel |
 | POST | `/api/hotels` | Create a hotel |
 | PUT | `/api/hotels/:id` | Update a hotel |
 | DELETE | `/api/hotels/:id` | Delete a hotel |
@@ -89,13 +109,13 @@ Base URL: `http://localhost:5000/api/hotels`
 | `title` | Search hotels by title |
 | `minPrice` | Minimum price filter |
 | `maxPrice` | Maximum price filter |
-| `page` | Requested page number |
-| `limit` | Number of hotels per page |
+| `offset` | Number of records to skip |
+| `limit` | Number of records to retrieve |
 
 Example:
 
 ```http
-GET /api/hotels?title=Grand&minPrice=500&maxPrice=5000&page=1&limit=8
+GET /api/hotels?title=Grand&minPrice=500&maxPrice=5000&offset=0&limit=8
 ```
 
 Example response:
@@ -111,7 +131,7 @@ Example response:
 
 ## Database
 
-The project uses PostgreSQL to store hotel information.
+The application uses PostgreSQL to store hotel information.
 
 Hotel records contain:
 
@@ -123,7 +143,9 @@ Hotel records contain:
 - Longitude
 - Price
 
-SQL queries are written directly using the PostgreSQL `pg` package without an ORM.
+Database operations use native SQL queries through the PostgreSQL `pg` package without an ORM.
+
+Uploaded images are stored locally on the Node.js server, and their paths are saved in the database.
 
 ## Installation and Setup
 
@@ -141,9 +163,13 @@ cd backend
 npm install
 ```
 
-Configure your backend environment variables in `.env` according to your database configuration.
+Create a `.env` file and configure your PostgreSQL connection details according to your backend configuration.
 
-Start the backend using your configured development script.
+Start the backend:
+
+```bash
+npm run dev
+```
 
 ### 3. Set up the frontend
 
@@ -160,26 +186,37 @@ Create a frontend `.env` file:
 VITE_API_URL=http://localhost:5000/api/hotels
 ```
 
-Start the Vite development server:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Frontend: `http://localhost:5173/`
+### Application URLs
 
-Backend: `http://localhost:5000/`
+- Frontend: `http://localhost:5173/`
+- Backend: `http://localhost:5000/`
 
 ## Environment Variables
 
-Do not commit environment files containing credentials or secrets.
+Do not commit `.env` files containing database credentials or other secrets.
 
-Provide example environment files such as `.env.example` for configuration guidance.
+Use `.env.example` files to document the required configuration without exposing sensitive information.
 
-## Development Status
+## Testing
 
-This project is actively under development. Features and functionality are being implemented incrementally.
+The project includes a separate `TESTING.md` file containing the frontend and backend testing checklist.
+
+It covers:
+
+- Hotel CRUD operations.
+- Image uploads and validation.
+- Search, filters, and pagination.
+- API functionality.
+- Database integration.
+- Responsive UI.
+- SEO metadata.
 
 ---
 
-**Built with React, Redux Toolkit, Node.js, Express, and PostgreSQL.**
+**Built with React.js, Redux Toolkit, Node.js, Express.js, and PostgreSQL.**
