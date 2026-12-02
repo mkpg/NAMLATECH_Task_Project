@@ -1,0 +1,30 @@
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+export async function fetchHotels(search = '',minval=0,maxval=10000, page=1,limit=8) {
+    const url = new URL(API_URL);
+    if (search){
+        url.searchParams.set('title', search);
+    }
+    if (minval !== 0){
+        url.searchParams.set('minPrice', minval);
+    }
+    if (maxval !== 10000){
+        url.searchParams.set('maxPrice', maxval);
+    }
+
+    if (page !== 1) {
+        url.searchParams.set('page', page);
+    }
+    if (limit !== 8) {
+        url.searchParams.set('limit', limit);
+    }
+
+    const res = await fetch(url);
+    
+    if(!res.ok){
+        throw new Error('Failed to fetch hotels');
+    }
+    const data = await res.json();
+    return data;
+}
