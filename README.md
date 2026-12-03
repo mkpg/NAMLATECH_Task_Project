@@ -76,7 +76,9 @@ NAMLATECH_Task_Project/
 │   │   └── main.jsx
 │   ├── .env.example
 │   ├── .gitignore
-│   └── package.json
+│   ├── package.json
+|   └── package-lock.json
+
 │
 ├── backend/
 │   ├── config/
