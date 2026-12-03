@@ -52,7 +52,7 @@ The application allows users to create, view, update, and delete hotel listings,
 - Reusable Add/Edit form component.
 - Reusable hotel card and pagination components.
 - Responsive interface for mobile and desktop.
-- Dynamic SEO metadata using React Helmet.
+- Dynamic SEO metadata using React Helmet Async.
 - Image alt attributes for accessibility and SEO.
 
 ### Additional Pages
@@ -63,7 +63,7 @@ The application allows users to create, view, update, and delete hotel listings,
 ## Project Structure
 
 ```text
-Task-Project/
+NAMLATECH_Task_Project/
 │
 ├── frontend/
 │   ├── public/
@@ -83,19 +83,17 @@ Task-Project/
 │   │   └── db.js
 │   ├── uploads/
 │   ├── index.js
-│   ├── database.sql
 │   ├── .env.example
 │   ├── .gitignore
 │   └── package.json
 │
 ├── README.md
-├── TESTING.md
-└── .gitignore
+└── TESTING.md
 ```
 
 ## Backend API Endpoints
 
-Base URL: `http://localhost:5000/api/hotels`
+Base URL: `http://localhost:5000`
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -152,17 +150,15 @@ Database operations use native SQL queries through the PostgreSQL `pg` package w
 
 Uploaded images are stored locally on the Node.js server, and their paths are saved in the database.
 
-The `backend/database.sql` file contains the SQL statement required to create the hotels table.
-
-The backend also creates the table automatically when the server starts if it does not already exist.
+The backend automatically creates the `hotels` table when the server starts if it does not already exist. No separate SQL file is required.
 
 ## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/mkpg/Task-Project.git
-cd Task-Project
+git clone https://github.com/mkpg/NAMLATECH_Task_Project.git
+cd NAMLATECH_Task_Project
 ```
 
 ### 2. Set Up the Backend
@@ -198,11 +194,11 @@ The backend runs at:
 http://localhost:5000
 ```
 
-The hotels table is created automatically if it does not exist.
+The `hotels` table is created automatically if it does not exist.
 
 ### 3. Set Up the Frontend
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd frontend
