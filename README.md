@@ -63,7 +63,7 @@ The application allows users to create, view, update, and delete hotel listings,
 ## Project Structure
 
 ```text
-hotel-management/
+Task-Project/
 │
 ├── frontend/
 │   ├── public/
@@ -71,19 +71,22 @@ hotel-management/
 │   │   ├── app/
 │   │   ├── components/
 │   │   ├── features/
-│   │   └── pages/
-│   ├── package.json
-│   └── .gitignore
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── .gitignore
+│   └── package.json
 │
 ├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   └── middleware/
+│   ├── config/
+│   │   └── db.js
 │   ├── uploads/
-│   ├── package.json
-│   └── .gitignore
+│   ├── index.js
+│   ├── database.sql
+│   ├── .env.example
+│   ├── .gitignore
+│   └── package.json
 │
 ├── README.md
 ├── TESTING.md
@@ -109,13 +112,13 @@ Base URL: `http://localhost:5000/api/hotels`
 | `title` | Search hotels by title |
 | `minPrice` | Minimum price filter |
 | `maxPrice` | Maximum price filter |
-| `offset` | Number of records to skip |
-| `limit` | Number of records to retrieve |
+| `page` | Page number |
+| `limit` | Number of records per page |
 
 Example:
 
 ```http
-GET /api/hotels?title=Grand&minPrice=500&maxPrice=5000&offset=0&limit=8
+GET /api/hotels?title=Grand&minPrice=500&maxPrice=5000&page=1&limit=8
 ```
 
 Example response:
@@ -127,7 +130,9 @@ Example response:
 }
 ```
 
-`count` represents the total number of matching hotels before pagination.
+`count` represents the total number of matching records before pagination.
+
+The backend calculates the SQL offset internally using the requested page and limit.
 
 ## Database
 
@@ -147,23 +152,39 @@ Database operations use native SQL queries through the PostgreSQL `pg` package w
 
 Uploaded images are stored locally on the Node.js server, and their paths are saved in the database.
 
+The `backend/database.sql` file contains the SQL statement required to create the hotels table.
+
+The backend also creates the table automatically when the server starts if it does not already exist.
+
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd hotel-management
+git clone https://github.com/mkpg/Task-Project.git
+cd Task-Project
 ```
 
-### 2. Set up the backend
+### 2. Set Up the Backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file and configure your PostgreSQL connection details according to your backend configuration.
+Create a `.env` file using `.env.example` and configure your PostgreSQL credentials.
+
+Example:
+
+```env
+DB_USER=your_database_user
+DB_HOST=localhost
+DB_PASSWORD=your_database_password
+DB_NAME=your_database_name
+DB_PORT=5432
+```
+
+Make sure PostgreSQL is running and the configured database exists.
 
 Start the backend:
 
@@ -171,7 +192,15 @@ Start the backend:
 npm run dev
 ```
 
-### 3. Set up the frontend
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+The hotels table is created automatically if it does not exist.
+
+### 3. Set Up the Frontend
 
 Open another terminal:
 
@@ -180,7 +209,9 @@ cd frontend
 npm install
 ```
 
-Create a frontend `.env` file:
+Create a `.env` file using `.env.example`.
+
+Configure the backend API URL:
 
 ```env
 VITE_API_URL=http://localhost:5000/api/hotels
@@ -192,29 +223,33 @@ Start the frontend:
 npm run dev
 ```
 
-### Application URLs
+The frontend runs at:
 
-- Frontend: `http://localhost:5173/`
-- Backend: `http://localhost:5000/`
+```text
+http://localhost:5173
+```
 
 ## Environment Variables
 
-Do not commit `.env` files containing database credentials or other secrets.
+The repository includes `.env.example` files for frontend and backend configuration.
 
-Use `.env.example` files to document the required configuration without exposing sensitive information.
+Create your own `.env` files using these examples and provide the appropriate local configuration.
+
+Do not commit `.env` files containing database credentials or other sensitive information.
 
 ## Testing
 
-The project includes a separate `TESTING.md` file containing the frontend and backend testing checklist.
+Refer to `TESTING.md` for the frontend and backend testing checklist.
 
-It covers:
+The checklist covers:
 
 - Hotel CRUD operations.
 - Image uploads and validation.
-- Search, filters, and pagination.
+- Search and price filters.
+- Pagination.
 - API functionality.
-- Database integration.
-- Responsive UI.
+- PostgreSQL integration.
+- Responsive interface.
 - SEO metadata.
 
 ---
