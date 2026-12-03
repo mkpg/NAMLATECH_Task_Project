@@ -85,7 +85,8 @@ NAMLATECH_Task_Project/
 │   ├── index.js
 │   ├── .env.example
 │   ├── .gitignore
-│   └── package.json
+│   ├── package.json
+|   └── package-lock.json
 │
 ├── README.md
 └── TESTING.md
